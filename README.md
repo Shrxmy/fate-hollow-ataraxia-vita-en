@@ -1,17 +1,13 @@
-# Fate/hollow ataraxia (PS Vita, PCSG00386) English Patch
+# Fate/hollow ataraxia — PS Vita English Patch (`PCSG00386`)
 
-A fan translation of the Japanese PS Vita release of **Fate/hollow ataraxia**
-(`PCSG00386`). It ports the Beast's Lair English script (from the PC PS Vita
-Voice Patch v1.0.1) onto the Vita's native HuneX engine, keeping the Vita's
-voice acting, art, and presentation intact.
+English fan-translation tools for the 2014 PS Vita release of **Fate/hollow ataraxia** (`PCSG00386`).
+This ports the Beast's Lair / Hollow Moon English script (from the PC PS Vita Voice Patch v1.0.1) directly into the Vita's native HuneX engine, keeping all Vita voice acting, art, and presentation intact.
 
-**Status:** all 44,164 story lines, all 85 story choices, all 37 Tiger Quiz
-questions, all 640 scene titles, 8 standalone UI packs (Ticket Counter, Config,
-Fuyuki Map, Flag List, Scene Play, notices, date/location banners, Extra
-PlayTime), and Pop/Pop2/Rounded fonts are in English and verified on both
-Vita3K and real PS Vita hardware.
+Running and verified on both **Vita3K** and **real PS Vita hardware** via `rePatch`.
 
-## Screenshots
+> **Note:** No release archive is published here yet. This repository contains only the patching tools, tests, and hand-translated Vita-only lines (`translation/manual.tsv`)—never copyrighted game assets.
+
+## Preview
 
 <table>
   <tr>
@@ -19,127 +15,80 @@ Vita3K and real PS Vita hardware.
     <td width="50%"><img src="docs/choice-box.png" alt="In-game English choice box"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Opening narration, wrapped at 50 cols with native Vita dashes</sub></td>
-    <td align="center"><sub>Story choice box from <code>flow.mrg</code></sub></td>
+    <td align="center"><sub>Dialogue wrapped for the Vita's 50-column box with native dashes</sub></td>
+    <td align="center"><sub>In-game story choice from <code>flow.mrg</code></sub></td>
   </tr>
   <tr>
-    <td><img src="docs/config-menu.png" alt="Config menu redrawn in English"></td>
-    <td><img src="docs/ticket-counter.png" alt="Ticket Counter screen redrawn in English"></td>
+    <td><img src="docs/config-menu.png" alt="Config menu in English"></td>
+    <td><img src="docs/ticket-counter.png" alt="Ticket Counter in English"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Config menu, redrawn in English</sub></td>
-    <td align="center"><sub>Ticket Counter screen, redrawn in English</sub></td>
+    <td align="center"><sub>Config menu (all 6 tabs + 28 voice characters)</sub></td>
+    <td align="center"><sub>Ticket Counter screen</sub></td>
   </tr>
 </table>
 
-## Why this exists
+## What's covered
 
-Like *Fate/stay night [Réalta Nua]*, the 2014 PS Vita release of *Fate/hollow
-ataraxia* stayed Japan-only, and it runs on the same HuneX engine. Because the Vita version splits its UI menus into standalone `.mrg` files
-(instead of packing them inside the 1.5 GB `allpac.mrg`), the entire `rePatch`
-folder is under 14 MB.
+- **Full main story (44,164 / 44,164 lines):** all 328 dialogue scenes aligned from the PC Voice Patch script, preserving `@a(N)` animation sync tags, page breaks, and native dashes.
+- **Vita-exclusive & all-ages edits:** 353 hand-translated lines in `translation/manual.tsv` (CRC32-checked against the JP source), including the 160-line Vita all-ages rewrite of Caren's scene (`0021.bin`), Capsule Servant references, and all-ages drink/elixir edits.
+- **Choices, scene lists & Tiger Quiz:** all 85 story choices (`SELECTER`) and 316 `.FCF` scene titles + 324 `SCENELIST.MZX` titles in `flow.mrg`, plus all 37 `_QADD` Tiger Quiz questions and answers.
+- **Standalone UI packs (151 textures across 8 `.mrg` files):**
+  - `title_parts.mrg` — Ticket Counter prompt, footer legend, card `Progress`/`h`/`m`, and time tags.
+  - `map_parts.mrg` — all 41 Fuyuki / Emiya House / School / Ryuudou / Einzbern location pills, time-advance arrows (`To PM`, `To Dusk`, `To Night`, `Next Day`), and `Title` / `Go to Town` buttons.
+  - `conf_parts.mrg` — all 6 Config tabs, options, sliders, button help, and all 28 voice characters (including Bazett, Caren, Avenger, and Luvia).
+  - `flaglist_parts.mrg` — all 50 story flags across 4 button states.
+  - `extra_scene.mrg` & `extra_parts.mrg` — all 17 Scene Play category tabs, `Play Scene` buttons, and `PlayTime` (`d h m s`).
+  - `disp_parts.mrg` & `date_parts.mrg` — 11 in-game notice pills, Quick Saved banner, 6 name tags, and date/time/location banners.
+- **Latin font spacing:** adjusted overhanging glyphs in Pop, Pop2, and Rounded (`popn/popf/pop2n/pop2f/marn/marf.mrg`) so wide characters don't clip into their neighbors.
 
-This project is not vibecoded or machine-translated. The story script comes
-from the human Beast's Lair / Hollow Moon English translation (via the PC Voice
-Patch v1.0.1), every container tool has byte-identical round-trip checks
-(`tests/`), and every hand-translated line in `translation/manual.tsv` is
-CRC32-checked against the Japanese source.
+Unlike *Fate/stay night*, Hollow Ataraxia keeps its UI menus in standalone `.mrg` files instead of inside the 1.5 GB `allpac.mrg`, so the entire `rePatch` folder comes out to ~14 MB (17 files).
 
-## What was translated
+Everything here is human-translated (Beast's Lair / Hollow Moon script + manual Vita-only lines) with deterministic, round-trip-tested container tools—no machine translation.
 
-- **Story (44,164 / 44,164 lines):** all 328 dialogue scenes ported from the PC
-  Voice Patch English script, fitted to the Vita's 12-row x 50-col text box and
-  preserving `@a(N)` animation sync tags, native dashes, and pagination.
-- **Vita-only and all-ages lines:** 353 lines in `translation/manual.tsv`
-  translated by hand, including the 160-line Vita all-ages rewrite of Caren's
-  scene (`0021.bin カレン-06`), Vita Capsule Servant references, and all-ages
-  elixir/soft-drink edits.
-- **Choices, scene titles, and Tiger Quiz:** all 85 `SELECTER` story choices
-  and 316 `.FCF` scene titles + 324 `SCENELIST.MZX` titles in `flow.mrg`, plus
-  all 37 `_QADD` Tiger Quiz questions and answers.
-- **Menus and UI art (151 textures across 8 packs):**
-  - Ticket Counter (`title_parts.mrg`): top-right prompt, bottom legend, card
-    `Progress` / `h` / `m`, and time tags.
-  - Fuyuki Map & Room Navigation (`map_parts.mrg`): all 41 location pills
-    (Emiya House, Fuyuki City, School, Ryuudou Temple, Einzbern Castle),
-    time-advance arrows (`To PM`, `To Dusk`, `To Night`, `Next Day`), and
-    `Title` / `Go to Town` buttons.
-  - Config (`conf_parts.mrg`): all 6 tabs, all options, slider marks, button
-    help, and all 28 voice characters (including Bazett, Caren, Avenger, and
-    Luvia).
-  - Flag List (`flaglist_parts.mrg`): all 50 story flags across all 4 button
-    states.
-  - Scene Play & Extra (`extra_scene.mrg`, `extra_parts.mrg`): all 17 category
-    tabs, `Play Scene` buttons, and `PlayTime` (`d h m s`).
-  - In-game HUD (`disp_parts.mrg`, `date_parts.mrg`): 11 notice pills, Quick
-    saved banner, 6 name tags, and date/time/location banners.
-- **Fonts:** Pop, Pop2, and Rounded (`popn/popf/pop2n/pop2f/marn/marf.mrg`)
-  adjusted so wide Latin letters do not clip against the next glyph.
-- **Content:** all-ages, matching the PS Vita release.
+## What's still in Japanese
 
-## Known issues and not yet translated
+- **Capsule Servant (`minipac.mrg`):** Vita-exclusive minigame with no PC English script.
+- **Hover tooltips & Save/Load dialogs (`eboot.bin`):** runtime strings like `"このチケットでゲームを始めます。"` and `"ロードしますか？"` live inside the compiled `eboot.bin` rather than `.mrg` image packs.
+- **Extra track/scene sprite sheets:** the full track-title sheet in `extra_music.mrg` and scene-title sheet in `extra_scene.mrg` (`026`).
+- **Colored text:** `@c(R,G,B)` lines currently render in white.
 
-- **Capsule Servant (`minipac.mrg`):** Vita-exclusive minigame with no PC
-  English source; still in Japanese.
-- **Hover hint bubbles & Save/Load confirmation dialogs (`eboot.bin`):**
-  runtime tooltip strings (like `"このチケットでゲームを始めます。"` or
-  `"ロードしますか？"`) live inside the compiled `eboot.bin` executable rather
-  than standalone `.mrg` image packs, so they stay in Japanese unless eboot
-  binary patching is done separately.
-- **Extra track/scene sprite sheets:** the large track-title sheet in
-  `extra_music.mrg` and scene-title sheet in `extra_scene.mrg` (`026`) are still
-  in Japanese.
-- **Red text:** lines colored with `@c(R,G,B)` currently render in white.
+## How to install (once packaged)
 
-## Installing
+Needs a hacked PS Vita (HENkaku / Enso) with **rePatch** and the Japanese game (`PCSG00386`) installed.
 
-Requires a hacked PS Vita (HENkaku / Enso) with the **rePatch** plugin and the
-Japanese game installed (`PCSG00386`).
+1. Back up `ux0:user/00/savedata/PCSG00386`.
+2. Drop the patched `rePatch/PCSG00386/image/` files (17 files) onto `ux0:`.
+3. Launch the game. Deleting `ux0:rePatch/PCSG00386` restores stock Japanese.
 
-1. Back up your save (`ux0:user/00/savedata/PCSG00386`).
-2. Copy the `rePatch` folder from the release zip to `ux0:` (so the 17 patched
-   files sit in `ux0:rePatch/PCSG00386/image/`).
-3. Launch the game. To revert to Japanese, delete `ux0:rePatch/PCSG00386`.
-
-## Credits
-
-- **Beast's Lair / Hollow Moon translation team:** the English fan translation
-  of *Fate/hollow ataraxia*
-- **Jacktheinfinite101, Quibi, and Hintay:** the PC *Fate/hollow ataraxia* PS
-  Vita Voice Patch v1.0.1
-- **Waku_Waku, Hintay, Nanashi3, and Quibi:**
-  [PS-HuneX_Tools](https://github.com/Hintay/PS-HuneX_Tools) (MIT), the format
-  specs and MZX codec
-- **Ross Schlaikjer:** [mangetsu](https://github.com/rschlaikjer/mangetsu),
-  HuneX tooling for Tsukihime Remake
-
-*Fate/hollow ataraxia* is © TYPE-MOON. This is an unofficial fan project;
-please support the official releases.
-
-## For developers
+## Tooling overview
 
 ```text
-tools/        Python 3 + Pillow porting and container tools
-tests/        container and codec self-checks
-translation/  manual.tsv: hand-translated Vita-only lines (CRC32-verified)
-docs/         screenshots
+tools/        Python 3 + Pillow extractors, script porter, and UI/font builders
+tests/        round-trip checks for mrgd00, MZX0, and MZP
+translation/  manual.tsv (CRC32-verified Vita-only lines)
+docs/         screenshots from Vita3K
 ```
 
-| Tool | Does |
-|---|---|
-| `tools/xp3.py` | Lists and extracts KiriKiri XP3 archives with `cxdec` support (reads the ECB table from the user's `xp3filter.tjs`). |
-| `tools/mrgd.py` | Unpacks and rebuilds `allscr.mrg` (`mrgd00` container of MZX0-compressed scripts). No-op rebuild is byte-identical. |
-| `tools/port.py` | Ports the PC English script onto every Vita scene, aligns cues and pages, translates `_QADD` Tiger Quiz entries, and applies `translation/manual.tsv`. |
-| `tools/flow.py` | Translates `flow.mrg` + `flow.hed` (`SCENELIST.MZX` titles and all 27 `.FCF` story choice/title tables). |
-| `tools/mzp.py`, `tools/lz.py` | Indexed MZP UI images to PNG and back, with an MZX0 compressor matching the Vita hardware decoder's ring-buffer rules. |
-| `tools/ui.py` | Redraws `conf_parts.mrg`, `disp_parts.mrg`, `date_parts.mrg`, `title_parts.mrg`, `flaglist_parts.mrg`, `extra_parts.mrg`, `map_parts.mrg`, and `extra_scene.mrg` in English. |
-| `tools/fonts.py` | Pulls overhanging Latin glyphs in Pop, Pop2, and Rounded back inside Mincho's right edge. |
+- `tools/xp3.py` — unpacks KiriKiri `.xp3` archives with `cxdec` support (reads the ECB table from `xp3filter.tjs`).
+- `tools/mrgd.py` — unpacks/rebuilds `allscr.mrg` (`mrgd00` container of MZX0 scripts, byte-identical no-op rebuild).
+- `tools/port.py` — aligns PC English lines onto Vita scenes, translates `_QADD` Tiger Quiz entries, and applies `translation/manual.tsv`.
+- `tools/flow.py` — translates `flow.mrg` + `flow.hed` (`SCENELIST.MZX` and all 27 `.FCF` choice/title tables).
+- `tools/mzp.py`, `tools/lz.py` — decodes/encodes indexed MZP textures with a Vita-compatible MZX0 compressor.
+- `tools/ui.py` — redraws all 8 standalone UI `.mrg` packs in English.
+- `tools/fonts.py` — tightens overhanging Latin glyphs in Pop, Pop2, and Rounded.
 
-Run the self-checks:
+Self-check:
 
 ```sh
 python tests/test_mrgd.py
 ```
 
-This repo holds tools, hand-translated Vita-only lines, and notes only, and
-never game data.
+## Credits
+
+- **Beast's Lair / Hollow Moon team** — English fan translation of *Fate/hollow ataraxia*
+- **Jacktheinfinite101, Quibi, and Hintay** — PC *Fate/hollow ataraxia* PS Vita Voice Patch v1.0.1
+- **Waku_Waku, Hintay, Nanashi3, and Quibi** — [PS-HuneX_Tools](https://github.com/Hintay/PS-HuneX_Tools) (MIT)
+- **Ross Schlaikjer** — [mangetsu](https://github.com/rschlaikjer/mangetsu)
+
+*Fate/hollow ataraxia* is © TYPE-MOON. Unofficial fan project—please support the official releases.
