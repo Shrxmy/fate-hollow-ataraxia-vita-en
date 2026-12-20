@@ -40,16 +40,16 @@ Running and verified on both **Vita3K** and **real PS Vita hardware** via `rePat
   - `flaglist_parts.mrg` — all 50 story flags across 4 button states.
   - `extra_scene.mrg` & `extra_parts.mrg` — all 17 Scene Play category tabs, `Play Scene` buttons, and `PlayTime` (`d h m s`).
   - `disp_parts.mrg` & `date_parts.mrg` — 11 in-game notice pills, Quick Saved banner, 6 name tags, and date/time/location banners.
+- **Patched `eboot.bin` (198 runtime strings):** Ticket Counter, Title, Extra, Config, and in-game menu hover bubbles plus Save/Load/Delete/Copy confirmation popups in English.
 - **Latin font spacing:** adjusted overhanging glyphs in Pop, Pop2, and Rounded (`popn/popf/pop2n/pop2f/marn/marf.mrg`) so wide characters don't clip into their neighbors.
 
-Unlike *Fate/stay night*, Hollow Ataraxia keeps its UI menus in standalone `.mrg` files instead of inside the 1.5 GB `allpac.mrg`, so the entire `rePatch` folder comes out to ~14 MB (17 files).
+Unlike *Fate/stay night*, Hollow Ataraxia keeps its UI menus in standalone `.mrg` files instead of inside the 1.5 GB `allpac.mrg`, so the entire `rePatch` folder comes out to ~16 MB (18 files).
 
 Everything here is human-translated (Beast's Lair / Hollow Moon script + manual Vita-only lines) with deterministic, round-trip-tested container tools—no machine translation.
 
 ## What's still in Japanese
 
 - **Capsule Servant (`minipac.mrg`):** Vita-exclusive minigame with no PC English script.
-- **Hover tooltips & Save/Load dialogs (`eboot.bin`):** runtime strings like `"このチケットでゲームを始めます。"` and `"ロードしますか？"` live inside the compiled `eboot.bin` rather than `.mrg` image packs.
 - **Extra track/scene sprite sheets:** the full track-title sheet in `extra_music.mrg` and scene-title sheet in `extra_scene.mrg` (`026`).
 - **Colored text:** `@c(R,G,B)` lines currently render in white.
 
@@ -76,6 +76,7 @@ docs/         screenshots from Vita3K
 - `tools/flow.py` — translates `flow.mrg` + `flow.hed` (`SCENELIST.MZX` and all 27 `.FCF` choice/title tables).
 - `tools/mzp.py`, `tools/lz.py` — decodes/encodes indexed MZP textures with a Vita-compatible MZX0 compressor.
 - `tools/ui.py` — redraws all 8 standalone UI `.mrg` packs in English.
+- `tools/eboot.py` — patches HuneX CP932 UI strings in-place inside `eboot.bin.elf` and packs a `rePatch`-ready FSELF `eboot.bin`.
 - `tools/fonts.py` — tightens overhanging Latin glyphs in Pop, Pop2, and Rounded.
 
 Self-check:
