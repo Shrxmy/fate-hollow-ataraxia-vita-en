@@ -70,6 +70,8 @@ Comes in **two complete script editions**—pick whichever translation style you
 
 Unlike *Fate/stay night*, Hollow Ataraxia keeps its UI menus in standalone `.mrg` files instead of inside `allpac.mrg`, so the entire `rePatch` folder is only ~16 MB (18 files).
 
+No machine translation or vibecoded guesswork is used here—every story line comes from the human-translated Steam REMASTERED or Hollow Moon scripts (plus CRC32-verified manual lines in `translation/manual.tsv`), and every archive/container tool has byte-identical round-trip checks (`tests/`).
+
 ### Known issues
 
 - **Minigames (`minipac.mrg`):** Vita-exclusive *Capsule Servant* and bonus minigames remain in Japanese.
