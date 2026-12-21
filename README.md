@@ -33,7 +33,7 @@ Comes in **two complete script editions**—pick whichever translation style you
   - *Steam REMASTERED:* `"Her name has a glass-like ring to it. It reminds me of her slim body."`
   - *Hollow Moon:* `"The sound of that name is like a delicate piece of glasswork, reminiscent of her figure."`
 
-## UI & In-Game Previews
+## Screenshots
 
 <table>
   <tr>
@@ -50,11 +50,11 @@ Comes in **two complete script editions**—pick whichever translation style you
   </tr>
   <tr>
     <td align="center"><sub>In-game story choice from <code>flow.mrg</code></sub></td>
-    <td align="center"><sub>Config menu (all 6 tabs + 28 voice characters)</sub></td>
+    <td align="center"><sub>Config menu (all 6 tabs + 28 voice characters + English tooltip)</sub></td>
   </tr>
 </table>
 
-## What's covered
+## What was translated
 
 - **Full main story (44,164 / 44,164 lines):** all 328 dialogue scenes fitted to the Vita's 50-column box with `@a(N)` animation sync tags, page breaks, and native Vita dashes intact, plus Vita-only / all-ages lines (including Caren's Vita all-ages scene).
 - **Choices, scene lists & Tiger Quiz:** all 85 story choices (`SELECTER`), all 640 scene titles in `flow.mrg`, and all 37 `_QADD` Tiger Quiz questions and answers.
@@ -70,25 +70,24 @@ Comes in **two complete script editions**—pick whichever translation style you
 
 Unlike *Fate/stay night*, Hollow Ataraxia keeps its UI menus in standalone `.mrg` files instead of inside `allpac.mrg`, so the entire `rePatch` folder is only ~16 MB (18 files).
 
-## What's still in Japanese
+### Known issues
 
-- **Minigames (`minipac.mrg`):** Vita-exclusive *Capsule Servant* and bonus minigames.
-- **Extra sprite sheets:** the full track-title sheet in `extra_music.mrg` and scene-title sheet in `extra_scene.mrg` (`026`).
+- **Minigames (`minipac.mrg`):** Vita-exclusive *Capsule Servant* and bonus minigames remain in Japanese.
+- **Extra sprite sheets:** the full track-title sheet in `extra_music.mrg` and scene-title sheet in `extra_scene.mrg` (`026`) remain in Japanese.
 - **Colored text:** `@c(R,G,B)` lines render in white.
 
-## How to install
+## Installing
 
 ### Real PS Vita (`rePatch`)
 Requires a hacked PS Vita (HENkaku / Enso) with **rePatch** (`rePatch-reDux0` / `rePatch-reLoaded` under `*KERNEL` in `ur0:tai/config.txt`) and a **NoNpDrm** copy of `PCSG00386`.
 
-1. Back up `ux0:user/00/savedata/PCSG00386`.
-2. Extract your chosen edition's `rePatch` folder directly to `ux0:` (so `eboot.bin` sits in `ux0:rePatch/PCSG00386/` and the 17 `.mrg`/`.hed` files sit in `ux0:rePatch/PCSG00386/image/`).
-3. Launch the game. Deleting `ux0:rePatch/PCSG00386` restores stock Japanese.
+- **Paste-in (easiest):** download either `rePatch-Steam-FHA-v1.0.zip` or `rePatch-HollowMoon-FHA-v1.0.zip` (~16 MB) from Releases and copy its `rePatch` folder to `ux0:` (so `eboot.bin` sits in `ux0:rePatch/PCSG00386/` and the 17 `.mrg`/`.hed` files sit in `ux0:rePatch/PCSG00386/image/`).
+- **Small download (`xdelta`):** download `xdelta-patcher-FHA-v1.0.zip` (~7 MB) to build either Steam or Hollow Moon locally from your own decrypted dump.
 
 ### Vita3K (Emulator)
 Vita3K does not read `ux0:rePatch/`. Copy the contents of `rePatch/PCSG00386/` directly into your Vita3K `ux0/app/PCSG00386/` folder (overwriting the Japanese files).
 
-## Tooling overview
+## For developers
 
 ```text
 tools/        Python 3 + Pillow extractors, script porter, UI/font/eboot builders
